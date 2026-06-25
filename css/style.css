@@ -1,6 +1,6 @@
-/* Variables de Diseño (Temas de Color Profesionales de TI) */
+/* Variables de Diseño (Tema Profesional de TI) */
 :root {
-    --bg-main: #f8fafc;
+    --bg-main: #f1f5f9;
     --panel-bg: #ffffff;
     --text-main: #1e293b;
     --text-muted: #64748b;
@@ -8,17 +8,22 @@
     --primary-hover: #1e293b;
     --accent: #2563eb;
     --accent-hover: #1d4ed8;
+    --accent-soft: #eff6ff;
     --success: #16a34a;
+    --danger: #dc2626;
     --border: #e2e8f0;
-    --radius: 8px;
+    --radius: 10px;
+    --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
 }
 
-body { 
+body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--bg-main); 
+    background-color: var(--bg-main);
     color: var(--text-main);
-    margin: 0; 
-    padding: 20px;
+    margin: 0;
+    padding: 24px;
+    line-height: 1.5;
 }
 
 /* Layout del Dashboard */
@@ -40,7 +45,7 @@ body {
 .dashboard-header p { margin: 5px 0 0 0; color: var(--text-muted); font-size: 0.9rem; }
 
 .project-badge {
-    background-color: #eff6ff;
+    background-color: var(--accent-soft);
     color: var(--accent);
     padding: 6px 14px;
     border-radius: 20px;
@@ -66,8 +71,10 @@ body {
     border-radius: var(--radius);
     padding: 24px;
     margin-bottom: 25px;
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s;
 }
+.card:hover { box-shadow: var(--shadow-md); }
 
 .card h3 { margin-top: 0; margin-bottom: 10px; font-size: 1.15rem; color: var(--primary); }
 .section-desc { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px; margin-top: 0; }
@@ -81,7 +88,7 @@ input {
     border-radius: var(--radius); box-sizing: border-box; font-size: 0.95rem;
     transition: all 0.2s; background: #fafafa;
 }
-input:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+input:focus { outline: none; border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
 
 /* Botones */
 button {
@@ -89,15 +96,15 @@ button {
     border-radius: var(--radius); cursor: pointer; transition: all 0.2s;
 }
 .btn-primary { background-color: var(--accent); color: white; border: none; }
-.btn-primary:hover { background-color: var(--accent-hover); }
-.btn-secondary { background-color: #f1f5f9; color: #334155; border: 1px solid var(--border); margin-top: 15px;}
+.btn-primary:hover { background-color: var(--accent-hover); box-shadow: var(--shadow-md); }
+.btn-secondary { background-color: #f1f5f9; color: #334155; border: 1px solid var(--border); margin-top: 15px; }
 .btn-secondary:hover { background-color: #e2e8f0; }
-.btn-danger { background-color: #fee2e2; color: #ef4444; border: none; padding: 4px 8px; font-size: 0.8rem; border-radius: 4px; width: auto;}
-.btn-danger:hover { background-color: #fca5a5; }
+.btn-danger { background-color: #fee2e2; color: var(--danger); border: none; padding: 4px 8px; font-size: 0.8rem; border-radius: 6px; width: auto; }
+.btn-danger:hover { background-color: #fecaca; }
 
 /* Panel de Glosario */
 .glossary-card { background: #f8fafc; border-style: dashed; }
-.glossary-item { font-size: 0.84rem; color: #475569; margin-bottom: 12px; line-height: 1.4; }
+.glossary-item { font-size: 0.84rem; color: #475569; margin-bottom: 12px; line-height: 1.5; }
 .glossary-item strong { color: var(--primary); }
 
 /* Caja de Resultados Avanzada */
@@ -114,10 +121,52 @@ button {
 
 .math-workflow {
     margin-top: 20px; background: #1e293b; color: #f8fafc;
-    padding: 15px; border-radius: var(--radius); font-family: monospace; font-size: 0.85rem;
+    padding: 16px; border-radius: var(--radius); font-family: 'Courier New', monospace; font-size: 0.85rem;
 }
-.math-workflow h4 { margin-top: 0; color: #38bdf8; margin-bottom: 10px; }
+.math-workflow h4 { margin-top: 0; color: #38bdf8; margin-bottom: 10px; font-family: -apple-system, sans-serif; }
 .equation { margin-bottom: 6px; }
+
+/* Gráfico de la curva de costo C(x) */
+.chart-wrapper {
+    margin-top: 20px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    position: relative;
+    height: 280px;
+    box-sizing: border-box;
+}
+.chart-wrapper canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Encabezado de la tarjeta de historial con acciones de exportación */
+.history-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.export-buttons { display: flex; gap: 8px; flex-shrink: 0; }
+.btn-export { width: auto; margin-top: 0; padding: 8px 14px; font-size: 0.85rem; white-space: nowrap; }
+
+/* Notificaciones tipo toast (reemplazo de alert()) */
+.toast-container {
+    position: fixed; top: 20px; right: 20px; z-index: 1000;
+    display: flex; flex-direction: column; gap: 10px;
+}
+.toast {
+    min-width: 240px; max-width: 360px; padding: 12px 16px;
+    border-radius: var(--radius); font-size: 0.88rem; font-weight: 500;
+    color: white; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    opacity: 1; transition: opacity 0.3s, transform 0.3s;
+}
+.toast-success { background-color: var(--success); }
+.toast-error { background-color: var(--danger); }
+.toast-hide { opacity: 0; transform: translateX(20px); }
 
 /* Tabla de Historial Clásica de TI */
 .table-responsive { width: 100%; overflow-x: auto; margin-top: 10px; }
@@ -126,3 +175,14 @@ th { background: #f1f5f9; padding: 12px; font-weight: 600; color: #475569; borde
 td { padding: 12px; border-bottom: 1px solid var(--border); color: #334155; }
 tr:hover { background: #f8fafc; }
 .empty-state { text-align: center; color: var(--text-muted); padding: 30px; font-size: 0.9rem; }
+
+@media(max-width: 600px) {
+    body { padding: 12px; }
+    .dashboard-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .results-grid { grid-template-columns: 1fr; }
+    .history-card-header { flex-direction: column; }
+    .export-buttons { width: 100%; }
+    .btn-export { flex: 1; }
+    .toast-container { left: 12px; right: 12px; top: 12px; }
+    .toast { max-width: none; width: 100%; box-sizing: border-box; }
+}
