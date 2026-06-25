@@ -31,13 +31,31 @@
 
                     <div class="form-group">
                         <label for="nombreSim">Nombre de la simulación:</label>
-                        <input type="text" id="nombreSim" placeholder="Ej: Servidores Servidor Web Temuco">
+                        <input type="text" id="nombreSim" placeholder="Ej: Servidores Web Temuco">
                     </div>
 
                     <div class="form-group">
-                        <label for="energia">Costo de energía lineal por servidor activo ($/u):</label>
-                        <span class="help-text">Representa el gasto en electricidad y mantenimiento base de mantener un nodo encendido.</span>
-                        <input type="number" id="energia" placeholder="Ej: 50">
+                        <label for="energia">Costo de energía lineal por hora de servidor activo ($/u):</label>
+                        <span class="help-text">Representa el gasto en electricidad y mantenimiento base de mantener un nodo encendido.
+                                                ingrese el precio por hora del Nodo "---Referencia a la IZQ---"
+                        </span>
+                        
+                        <div class="input-with-reference">
+                            
+                            <div class="market-reference">
+                                <strong>💡 Ref. Mercado:
+                                     Precio/h de Servidores:</strong>
+                                <ul>
+                                    <li>☁️ AWS: ~$80</li>
+                                    <li>☁️ Azure: ~$85</li>
+                                    <li>☁️ GCP: ~$75</li>
+                                    <li>💧 DigitalO.: ~$40</li>
+                                </ul>
+                            </div>
+
+                            <input type="number" id="energia" placeholder="Ej: 50">
+                            
+                        </div>
                     </div>
 
                     <div class="form-group">
@@ -64,7 +82,7 @@
                         <strong>Criterio de la Segunda Derivada C''(x):</strong> Un punto crítico solo es un mínimo si $C''(x) > 0$ (concavidad hacia arriba). Para este modelo $C''(x) = 2b/x^3$, que es siempre positivo cuando $b > 0$ y $x > 0$. Esto demuestra formalmente que el punto encontrado es un mínimo, no un máximo ni un punto de inflexión.
                     </div>
                     <div class="glossary-item">
-                        <strong>Caso General y Bordes:</strong> El modelo $C(x) = ax + b/x$ solo tiene sentido económico para $a, b > 0$ y $x > 0$ (no se puede operar con cero o menos servidores). Si $b$ es muy grande respecto a $a$, el óptimo exige muchos servidores para evitar la penalización por saturación; si $a$ domina, conviene mantener pocos nodos encendidos y asumir más riesgo de saturación. Si $a \to 0$, $x_{óptimo} \to \infty$ (no hay incentivo para apagar servidores); si $b \to 0$, $x_{óptimo} \to 0$, lo que en la práctica se trunca a 1 servidor por seguridad operativa.
+                        <strong>Caso General y Bordes:</strong> El modelo $C(x) = ax + b/x$ solo tiene sentido económico para $a, b > 0$ y $x > 0$. Si $b$ es muy grande respecto a $a$, el óptimo exige muchos servidores para evitar la penalización; si $a$ domina, conviene mantener pocos nodos encendidos.
                     </div>
                 </div>
             </section>
@@ -100,6 +118,11 @@
                         <canvas id="chartCosto"></canvas>
                     </div>
 
+                    <div class="chart-explanation">
+                        <strong>💡 Interpretación del Gráfico:</strong>
+                        <p>La curva azul representa la función de costo total <b>C(x)</b>. El extremo izquierdo refleja Perdidas por latencia, y el derecho, sobregasto eléctrico. El <b style="color: var(--success);">punto verde</b> es el Mínimo Absoluto, calculado al igualar la primera derivada a cero <b>(C'(x) = 0)</b>.</p>
+                    </div>
+                    
                     <button class="btn-secondary" onclick="guardarEnHistorial()">💾 Guardar Simulación en Historial</button>
                 </div>
 

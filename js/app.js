@@ -81,7 +81,7 @@ function procesarCalculo() {
 
     let confirmacion = document.getElementById('confirmacionMinimo');
     if (esMinimoConfirmado) {
-        confirmacion.innerHTML = `<strong style="color:#4ade80;">✔ Mínimo confirmado:</strong> C''(x) &gt; 0, la curva es cóncava hacia arriba en este punto.`;
+        confirmacion.innerHTML = `<strong style="color:#4ade80;">✔ Mínimo confirmado:</strong> C''(x) > 0, la curva es cóncava hacia arriba en este punto.`;
     } else {
         confirmacion.innerHTML = `<strong style="color:#f87171;">✘ Advertencia:</strong> no se pudo confirmar concavidad positiva.`;
     }
